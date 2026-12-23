@@ -1,0 +1,44 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter student name: ");
+        String name = sc.nextLine();
+        System.out.print("Enter number of subjects: ");
+        int n = sc.nextInt();
+        if (n <= 0) {
+            System.out.println("Invalid number of subjects");
+            sc.close();
+            return;
+        }
+        double total = 0;
+        boolean failed = false;
+        for (int i = 1; i <= n; i++) {
+            System.out.print("Enter marks for subject " + i + " (0-100): ");
+            double marks = sc.nextDouble();
+            if (!Double.isFinite(marks) || marks < 0 || marks > 100) {
+                System.out.println("Invalid marks");
+                sc.close();
+                return;
+            }
+            total += marks;
+            if (marks < 40) failed = true;
+        }
+        double average = total / n;
+        String grade;
+        if (failed) grade = "F";
+        else if (average >= 90) grade = "A";
+        else if (average >= 80) grade = "B";
+        else if (average >= 70) grade = "C";
+        else if (average >= 60) grade = "D";
+        else grade = "E";
+        System.out.println("\n--- Student Result ---");
+        System.out.println("Name: " + name);
+        System.out.printf("Total: %.2f / %.0f%n", total, n * 100.0);
+        System.out.printf("Percentage: %.2f%%%n", average);
+        System.out.println("Grade: " + grade);
+        System.out.println("Status: " + (failed ? "Fail" : "Pass"));
+        sc.close();
+    }
+}
